@@ -1,0 +1,372 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RCCMS User Management · Bidar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#182f49;font:15px/1.5 Arial,sans-serif}header{background:#102f50;color:white}header div,main{max-width:1220px;margin:auto;padding:0 4%}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header div{height:74px}header strong{display:flex;align-items:center;gap:12px;font-size:19px}svg{width:34px;color:#7de0ce}main{padding-bottom:60px}h1{font-size:31px;letter-spacing:-1px;margin:30px 0 2px}p{margin:0 0 20px;color:#587088}section,aside{background:white;border:1px solid #dbe3ec;border-radius:15px;padding:24px;box-shadow:0 4px 12px #16305405}article{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}nav,.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.fields{grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}button,input,select,textarea,a{font:inherit;border:1px solid #cbd6e1;border-radius:8px;background:white;color:inherit;padding:11px;width:100%;min-width:0}label{font-weight:bold;font-size:13px;min-width:0}input,select,textarea{margin-top:5px;font-size:15px;font-weight:400}button,a{cursor:pointer;font-weight:bold;font-size:14px;text-align:center;text-decoration:none}button:hover,a:hover{background:#edf5fa}button[aria-pressed=true]{border-color:#008479;background:#e5f7f4;color:#00675e;box-shadow:inset 0 0 0 1px}h2{font-size:18px;margin:0 0 14px}hr{border:0;border-top:1px solid #e3eaf0;margin:22px 0}.wide{grid-column:1/-1}small{color:#60768a}aside{position:sticky;top:14px;min-width:0}aside h2{margin:0}.badge{color:#08766e;background:#e5f7f4;font-size:12px;padding:4px 10px;border-radius:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Arial;margin:16px 0}.paper{background:#f6f9fc;padding:16px;border-radius:9px;margin:16px 0;overflow-wrap:anywhere;font-size:14px}.primary{display:block;background:#086f69;color:white;border:none;margin:12px 0}.primary:hover{background:#005c56}#reset{width:auto;background:none;border:none;color:#426482}#sheet,[hidden]{display:none!important}textarea{resize:vertical}#note{color:#986000}summary{cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;border:1px solid #788797;overflow-wrap:anywhere}details{overflow:auto;margin:18px 0}details table{min-width:710px}
+@media(max-width:850px){article{grid-template-columns:1fr}aside{position:static}header div{font-size:12px}section,aside{padding:16px}nav button{padding:9px 3px}h1{font-size:25px}}
+@media(max-width:500px){.fields{grid-template-columns:1fr}header strong{font-size:16px}header div{height:62px}header span{max-width:95px}}
+@page{size:A4 landscape;margin:14mm}@media print{header,main{display:none}#sheet{display:block!important}body{background:white;color:black}th,td{border-color:black}tr{break-inside:avoid}}
+
+body{font-family:"Segoe UI",Arial,sans-serif}header{border-bottom:4px solid #20b29d}h2{font-weight:650}article{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}section{min-width:0}aside{border-top:4px solid #147c74}
+#choices{display:grid;gap:6px;margin:10px 0 16px}#choices button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px}
+#choices button:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid #8aa1b5}#choices button[aria-pressed=true]:before{background:#08796f;box-shadow:inset 0 0 0 3px white;border-color:#08796f}
+code{margin-left:auto;font:600 14px Consolas,monospace;overflow-wrap:anywhere}#login{font:16px Consolas,monospace}#manage{margin-top:10px}#manage button{width:auto;font-size:12px;padding:7px;color:#075f61}#hint,#saved{display:block;margin-top:6px}#saved{color:#07675d}#directory{background:white;padding:12px 18px;border-radius:10px;border:1px solid #dbe3ec}th{background:#eaf2f8}#directory td{white-space:nowrap}#directory tr:nth-child(even){background:#f6f9fc}#directory table{margin-top:12px}summary{color:#135e75}input:focus,select:focus,textarea:focus{outline:2px solid #158578}#courtcode{margin-top:12px;display:block}#sheet td{white-space:pre-wrap}
+@media(max-width:850px){article{grid-template-columns:1fr}}@media(max-width:500px){#choices button{flex-wrap:wrap}code{font-size:12px}header strong{font-size:14px}}
+
+dialog,#directory{width:min(1100px,95vw);max-height:85dvh;margin:auto;border:0;padding:22px;border-radius:14px;color:#16324d;overflow:auto}dialog::backdrop{background:#0a223b88}dialog button{width:auto}dialog h2{margin:0}#preview{margin-top:22px;overflow:auto}#preview table{min-width:850px}
+@media screen{
+:root{--gap:clamp(12px,1.15vw,22px);--head:62px}
+header div,main{max-width:none;margin:0}header div{height:calc(var(--head) - 4px);padding:0 24px}
+main{padding:0;display:grid;grid-template-columns:clamp(210px,15vw,290px) minmax(0,1fr);height:calc(100dvh - var(--head))}
+.rail{background:#102f50;color:white;padding:0 16px 22px;display:flex;flex-direction:column;overflow:auto}
+.caption{font-size:11px;font-weight:700;letter-spacing:1.6px;color:#9ebbd3;margin:28px 10px 12px}
+nav{grid-template-columns:1fr;gap:7px}.rail button{background:transparent;border:1px solid transparent;color:#edf6ff;text-align:left;display:flex;gap:10px;align-items:center;padding:13px 10px}
+.rail button:hover{background:#234567}.rail button[aria-pressed=true]{background:#daf7ef;color:#075c54;border-color:#daf7ef;box-shadow:none}
+.rail button span{font:12px monospace;opacity:.78}.bottom{margin-top:auto;border-top:1px solid #47637c;padding:18px 10px 0}.bottom small{color:#b8cedf}
+article{min-height:0;min-width:0;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--gap);padding:var(--gap);align-items:stretch}
+section,aside{min-height:0;overflow:auto;padding:clamp(16px,1.4vw,28px);border-radius:14px;position:static}
+h1{font-size:24px;margin:0;letter-spacing:-.6px}h2{font-size:17px;margin:0 0 9px}hr{margin:15px 0}
+.fields{gap:12px 16px;margin:0}input,select,textarea{padding:9px 11px;margin-top:4px}
+#choices{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 12px;gap:9px}
+#choices button{display:grid;grid-template-columns:14px 1fr;gap:5px 7px;padding:11px;min-width:0}
+code{grid-column:1/-1;margin:0;font-size:14px}#login{padding:9px 11px}#saved:empty{display:none}
+aside{display:flex;flex-direction:column}aside>*{flex-shrink:0}aside h2{font-size:20px}
+.paper{margin:14px 0;padding:12px 16px}pre{margin:0;line-height:1.48;flex:1 1 auto;min-height:90px;overflow:auto}
+.view{color:#07665d;background:#f0f9f8;border-color:#c4e2df;margin:12px 0}.primary{margin-bottom:8px}
+@media(max-height:810px) and (min-width:1051px){
+:root{--head:48px;--gap:10px}section,aside{padding:12px 16px}h1{font-size:20px}h2{font-size:16px;margin-bottom:4px}
+hr{margin:8px 0}.fields{gap:6px 12px}input,select,textarea,#login,button,a{padding:6px 9px;font-size:14px;margin-top:2px}
+#courtcode,#hint,#manage{margin-top:4px}#choices{margin:4px 0 6px}#choices button{padding:6px;gap:2px 5px}code{font-size:13px}
+.paper{margin:7px 0;padding:7px 10px;font-size:13px}.paper hr{margin:4px 0!important}pre{font-size:13px;line-height:1.34}.view,.primary{margin:6px 0}aside small{font-size:11px}}
+@media(max-width:1250px){.rail{padding-inline:9px}#choices button{font-size:12px;padding-inline:5px}code{font-size:12px}}
+@media(max-width:1050px){main{display:block;height:auto}.rail{padding:10px 14px;display:grid;grid-template-columns:3fr 1fr;gap:6px}.caption,.bottom{display:none}nav{grid-template-columns:repeat(3,1fr)}.rail button{justify-content:center;padding:8px 4px;font-size:13px}.rail span{display:none}article{grid-template-columns:1fr}section,aside,pre{overflow:visible}}
+@media(max-width:610px){.rail{display:block}.rail>button{margin-top:6px}#choices{grid-template-columns:1fr}#choices button{grid-template-columns:14px auto 1fr;padding:9px}code{grid-column:3;text-align:right}h1{font-size:18px}.fields{grid-template-columns:1fr}header div{padding:0 14px}#reset{font-size:12px;padding:4px}}
+}
+@media print{dialog{display:none!important}}
+@media screen{
+.rail>*{flex-shrink:0}.rail .quick a,.services a{display:flex;align-items:center;justify-content:space-between;text-align:left;border:0;font-weight:500;gap:5px;padding:10px;font-size:14px;background:transparent}
+.quick a:after,.services a:after{content:"↗";color:#85dace}.rail .quick a{color:#edf6ff}.rail .quick a:hover{background:#234567}.rail .more{color:#9aeadd;margin:5px 0 14px}
+#links{width:min(970px,95vw);padding:24px}#links p{margin:8px 0 18px}.services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.group{border:1px solid #dae5ee;border-radius:10px;padding:10px}.group:first-child{grid-row:span 2}.group:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.group h3{grid-column:1/-1;color:#0a655e;font-size:16px;margin:4px 10px 6px}.services a:after{color:#0a7367}.services a:hover{background:#e6f7f4}
+@media(max-width:1050px){.rail .quick{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-evenly}.rail .more{grid-column:1/-1;margin:0}}
+@media(max-width:650px){.services,.group:last-child{display:block}.group{margin-bottom:10px}.rail .quick a{font-size:12px;padding:6px}}
+}
+@media screen{
+header strong{font-size:clamp(17px,1.22vw,23px);font-weight:600}header em{font-style:normal;color:#6a8aa5;font-weight:400}header b{color:#90e5d9;font-weight:600}.office{font-size:15px;font-weight:500}.short{display:none}
+.bottom{display:flex;gap:11px;align-items:center;padding:14px 3px 0;line-height:1.35}.bottom i{display:grid;place-items:center;border-radius:50%;background:#224966;color:#96ebdc;width:40px;height:40px;font:600 15px "Segoe UI";flex:none}.bottom strong{font-size:16px}.bottom small{font-size:12px}
+.mini,#common{width:auto;margin:0;font-size:12px;font-weight:600;padding:4px 8px;color:#07685f;border:1px solid #cbe2e0;background:#f4faf9;border-radius:6px}.mini:hover{background:#d9f5ee}.msg{margin-bottom:6px}#common{max-width:68%}.paper hr{margin:6px 0!important}.paper{margin:10px 0;padding:10px 14px}.paper b{display:block;margin-top:3px}#note{color:#06665f;font-size:13px}#reason{display:block;resize:vertical}
+@media(min-width:1051px){
+section,aside{padding:clamp(14px,1.12vw,22px)}section hr{margin:11px 0}section h2{margin-bottom:7px}.fields{gap:9px 14px}#choices{margin:6px 0 9px}#choices button{padding:9px}#manage{margin-top:5px}#manage button{padding:5px 8px}#courtcode{margin-top:8px}#hint{margin-top:4px}
+form .fields:last-child{grid-template-columns:repeat(6,minmax(0,1fr))}form .fields:last-child label{grid-column:span 2}form .fields:last-child label:nth-child(-n+2){grid-column:span 3}
+form .fields:last-child:has(#old:disabled) label:nth-child(3),form .fields:last-child:has(#fresh:disabled) label:nth-child(3){grid-column:span 3}
+form .fields:last-child:has(#fresh:disabled) label:nth-child(n+4){grid-column:span 3}
+#reason{min-height:52px}pre{line-height:1.4}.rail .caption{margin-top:20px}
+}
+@media(min-width:1051px) and (max-height:810px){section,aside{padding:11px 14px}#choices button{padding:5px}section hr{margin:6px 0}.fields{gap:5px 10px}.rail button,.rail .quick a{padding:8px}.rail .caption{margin-top:10px}.paper{margin:5px 0}.bottom{padding-top:7px}}
+@media(max-width:1050px){.bottom{display:flex;grid-column:1/-1;justify-content:center;padding:5px}.full{display:none}.short{display:inline}.office{font-size:13px}}
+@media(max-width:600px){header strong{font-size:14px;gap:6px}header span{max-width:none}.office{font-size:11px;text-align:right}header svg{width:22px}#common{font-size:11px}h1{font-size:16px}}
+@media screen{
+#directory{width:min(1450px,97vw)}#directory th{position:sticky;top:0;z-index:2}#directory td{padding:6px}#directory td button{font:13px Consolas,monospace;color:#00675e;background:#effaf8;border:1px solid #d2e7e4;padding:7px}#directory td button:hover{background:#d2f3ed}#total{margin:8px 0}#lookup{margin-top:16px}
+@media(min-width:611px){#choices{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#choices button{font-size:13px;padding:8px}code{font-size:13px}}
+@media(min-width:1200px){#choices{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+}
+@media screen and (max-width:1050px){nav{grid-template-columns:1fr 1fr}}@media screen and (min-width:1051px){.rail nav button{padding-block:10px}.rail .caption{margin-top:15px}#title6{font-size:clamp(17px,1.25vw,23px)}}#sheet table{break-inside:avoid}#sheet h3{break-after:avoid}#sheet td{overflow-wrap:anywhere}@media print{#sheet h3{margin:12px 0 5px}#sheet th,#sheet td{padding:6px;font-size:12px}}
+@page{size:A4 landscape;margin:10mm}
+#review{width:min(1680px,97vw);max-width:97vw;max-height:94dvh;padding:0;overflow:auto;border:0}
+#review>.row{padding:13px 22px;background:#102f50;color:white;position:sticky;top:0;z-index:1;flex-wrap:wrap}
+#review>.row h2{margin-right:auto}#review button{padding:8px 14px;color:#102f50}#review #previewPrint{background:#d9f7f1;color:#07594f;border-color:#d9f7f1}
+#preview{padding:22px 24px 28px;margin:0;overflow:auto}
+#preview table.bmc,#sheet table.bmc{table-layout:fixed;border-collapse:collapse;width:100%;line-height:1.35}
+#preview table.bmc{min-width:1260px}
+:is(#preview,#sheet) table.bmc :is(td,th){padding:11px 8px;border:1px solid #879bac;font:14px/1.42 "Segoe UI",Arial,sans-serif;vertical-align:middle;text-align:left;word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap}
+:is(#preview,#sheet) table.bmc th{background:#eaf2f8;color:#15334f;font-weight:650;overflow-wrap:normal;text-align:center}
+:is(#preview,#sheet) table.bmc :is(th,td).unbroken{white-space:pre;overflow-wrap:normal}
+:is(#preview,#sheet) table.bmc td:first-child,:is(#preview,#sheet) table.bmc td.unbroken{text-align:center;font-variant-numeric:tabular-nums}
+:is(#preview,#sheet) table.bmc.layout2 td:nth-child(8){font-size:13px}
+:is(#preview,#sheet) h3{color:#07675e;font-size:17px;margin:22px 0 9px;border-left:4px solid #12877b;padding-left:10px}
+#preview h2{font-size:21px;margin:0 0 4px}#preview p{margin-bottom:15px}
+@media print{
+#sheet table.bmc{min-width:0}
+#sheet table.bmc :is(th,td),#sheet table.bmc.layout2 td:nth-child(8){padding:6px 4px;font-family:Arial,sans-serif;font-size:8.5pt;line-height:1.35}
+#sheet table.bmc th{font-weight:bold}
+#sheet table.bmc.layout2 td:nth-child(4){font-size:8pt}
+#sheet table.bmc.layout2 td:nth-child(8){font-size:8pt}
+#sheet h2{font-size:15pt;margin:0 0 4px}#sheet h3{font-size:12pt;margin:14px 0 7px}
+#sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media(max-width:700px){#review>.row{padding:10px;gap:6px}#review>.row h2{font-size:15px}#review button{font-size:12px;padding:6px}#preview{padding:12px}}
+#compose{color:#00675e;background:none;border:none;font-size:inherit;padding:0;text-decoration:underline}.gmail .primary{margin:9px 0;padding:10px 4px}.gmail{gap:8px}#note{font-weight:600}#recipient{overflow-wrap:anywhere}@media(max-width:600px){.gmail button{font-size:12px}}
+@media screen{
+body{background:var(--canvas);font-family:"Segoe UI",Arial,sans-serif;color:#20283e}
+header{background:white;border-bottom:1px solid #d9deec;color:var(--deep)}header b,header svg,header em{color:var(--ink)}header strong{margin-right:auto}
+#palette,#review select{width:auto;padding:7px 10px;font:600 13px "Segoe UI",Arial;margin:0;color:var(--ink);background:var(--wash);border:1px solid transparent}
+.rail{background:var(--deep);background-image:linear-gradient(165deg,#ffffff08,transparent 50%,#0002)}
+.rail button[aria-pressed=true]{color:var(--deep);background:white;border-color:white;box-shadow:0 4px 12px #0001}
+.rail button:hover:not([aria-pressed=true]),.rail .quick a:hover{background:#ffffff18}.rail .more,.rail .caption,.bottom small,.quick a:after{color:#e1e6fb}
+.bottom i,.badge,#choices button[aria-pressed=true],.mini,#common,.view,.paper{background:var(--wash);color:var(--ink);border-color:transparent}
+.paper{color:var(--deep)}#choices button[aria-pressed=true]{border-color:var(--ink)}#choices button[aria-pressed=true]:before{background:var(--ink);border-color:var(--ink)}
+section,aside{border:1px solid #dfe3ef;box-shadow:0 4px 18px #24326a09;border-radius:16px}
+aside{border-top:4px solid var(--ink)}.primary,#review #copyView,#review #previewPrint{background:var(--ink);color:white;border:0}
+.primary:hover,#review button:hover{filter:brightness(.94);background:var(--deep);color:white}
+#gmail{background:var(--deep)}#compose,#note,#hint,#reset{color:var(--ink)}
+#take{grid-column:1/-1;font-weight:600;font-size:13px;background:var(--wash);color:var(--ink);padding:6px 10px;border-radius:6px}
+#review>.row{background:var(--deep);gap:8px}#review button{font-size:13px}#review #copyView{background:white;color:var(--deep)}#review #previewPrint{background:#ffffff24}
+#status11{padding:10px 22px;background:var(--wash);color:var(--ink);font-size:13px}
+#preview table{min-width:0!important}#preview{padding:18px 24px 28px}#preview td,#preview th{overflow-wrap:anywhere}#preview>div{min-width:0}
+#preview>div:has(table[width="100%"]) p{color:inherit}#suggest{margin-left:auto}#common{max-width:42%}
+@media(min-width:1051px){form #person.fields[data-transfer=yes]>label{grid-column:span 3}#person[data-transfer=yes]{gap:7px 14px}#person[data-transfer=yes] input{padding-block:7px}}
+@media(max-width:720px){header .office{display:none}#palette{padding:4px 2px;font-size:11px}#review>.row h2{width:100%}#preview{padding:12px}.wide .row{flex-wrap:wrap}#common{max-width:100%}}
+}
+</style>
+<header><div><strong><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11L16 3l14 8H2ZM6 14v10m7-10v10m6-10v10m7-10v10M4 26h24M1 30h30"/></svg><span class=full>Revenue Court Case Management System</span><span class=short>RCCMS</span><em>|</em><b>User Management</b></strong><span class=office>DC Office, Bidar</span><select id=palette aria-label="Colour theme"><option value="0">Indigo</option><option value="1">Emerald</option><option value="2">Burgundy</option></select></div></header>
+<main><div class=rail><div class=caption>REQUEST TYPE</div><nav><button><span>01</span>Password Reset</button><button><span>02</span>DSC Revocation</button><button><span>03</span>Login Update</button><button title="DSC Revocation and Login Update"><span>04</span>Officer Transfer</button></nav>
+<div class=caption>REFERENCE</div><button onclick="document.getElementById('directory').showModal()">Court Login Directory ↗</button><div class=caption>OFFICIAL RCCMS LINKS</div><div class=quick><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/searchcase.aspx">Case Search / Daily Orders</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/pub_disposedcases_new.aspx">View Judgement</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/pubcauselist.aspx">Cause List</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/Login.aspx">RCCMS Login</a></div><button class=more onclick="document.getElementById('links').showModal()">All RCCMS Services →</button><div class=bottom><i>AB</i><div><small>Developed By</small><br><strong>Arvind Badagi</strong><br><small>Bidar Bhoomi Consultant</small></div></div></div>
+<article><section><div class=row><h1 id=title6>New Service Request</h1><button id=reset>↺ Clear Form</button></div><hr>
+<form autocomplete=off><h2>Court & Login</h2><div class=fields>
+<label>Taluk / Location<select id=tal></select></label><label>Court<select id=court></select></label>
+</div><small id=courtcode></small><div id=choices><button type=button>Manager<code></code></button><button type=button>Caseworker<code></code></button><button type=button>Officer (RCCMS)<code></code></button><button type=button>Officer (SSO)<code></code></button><button type=button>Admin<code></code></button></div><div><label hidden>RCCMS Role<select id=role><option>Manager</option><option>Caseworker</option><option>Officer (RCCMS)</option><option>Officer (SSO)</option><option>Admin</option></select></label>
+<label>RCCMS User ID<input id=login maxlength=80 pattern="[A-Za-z0-9_.\-]{2,80}" required placeholder="Enter Verified Login"></label></div><small id=hint></small><div id=manage><button type=button id=saveid>Save ID on This Device</button> <button type=button id=forget>Remove Saved ID</button></div><small id=saved role=status></small><hr>
+<h2>Officer Details</h2><div class=fields id=person>
+<label>Existing Officer Name<input id=old required placeholder="Full Name"></label>
+<label>New Officer / Employee Name<input id=fresh required placeholder="Full Name"></label>
+<div id=take hidden>Officer Taking Charge · Service and Contact Details</div><label>Designation<input id=des list=posts required><datalist id=posts></datalist></label>
+<label>KGID Number (Optional)<input id=kg placeholder="Enter KGID"></label>
+<label>Mobile Number<input id=phone type=tel inputmode=numeric pattern="[0-9]{10}" placeholder="10 digits"></label>
+<label>Email ID<input id=mail type=email required placeholder="Official Email"></label>
+<div class=wide><div class=row><label for=reason>Reason</label><button type=button id=suggest class=mini>Suggest Reason</button><select aria-label="Insert a Common Reason" id=common><option value="">Common Reasons</option></select></div><textarea id=reason required rows=2 placeholder="Enter the reason for this request"></textarea></div></div></form></section>
+<aside><div class=row><h2>Email Draft</h2><span class=badge>Live Preview</span></div>
+<div class=paper><div class=row><small>To</small><button class=mini id=copyTo>Copy Recipient</button></div><span id=recipient>Bhoomi.bmc.01@gmail.com</span><hr style="margin:10px 0"><div class=row><small>Subject</small><button class=mini id=cs>Copy Subject</button></div><b id=subj></b></div>
+<div class="row msg"><small>Message</small><button class=mini id=cm>Copy Plain Text</button></div><pre id=bodytext></pre><button class=view id=showForm>Preview, Auto Fit &amp; Copy ↗</button>
+<div class=row><button id=pdf>Print / Save PDF</button><button id=copy>Copy Plain Email</button></div>
+<div class="row gmail"><button class=primary id=rich>1. Copy Formatted Message</button><button class=primary id=gmail>2. Open Gmail ↗</button></div><small>Paste into the Gmail message body with Ctrl+V. Check the recipient and attach the BMC PDF. <a href="#" id=compose>Use Default Mail App ↗</a></small>
+<div id=note role=status></div></aside></article></main><dialog id=links><div class=row><h2>RCCMS Services</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p>Official Karnataka RCCMS pages open in a new tab. Internet access is required.</p><div class=services><div class=group><h3>Citizen Corner</h3><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/searchcase.aspx">Case Search / Daily Orders</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/PouthiCases.aspx">Pouthi Cases</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/pub_disposedcases_new.aspx">View Judgement</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/pubcauselist.aspx">Cause List</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/Notice_Download_Citizen.aspx">Download Notices</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/PostedforOrders.aspx">Posted for Orders</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/rccmsreports/VirtualHearing_Links.aspx">Court Hearing Links</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/PubLogin.aspx">Petitioner / Advocate Login</a></div><div class=group><h3>Dashboards</h3><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/public/abstractview.aspx">Abstract View</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/dashboard.aspx">State Dashboard</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/AgeWisedashboard.aspx">Age-Wise Dashboard</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/public/EODB_Dashboard.aspx">EODB Dashboard</a></div><div class=group><h3>Officer Access</h3><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/Login.aspx">RCCMS Login</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/SSO_Login.aspx">Bhoomi SSO</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/rccms_vao/">VAO Login</a></div><div class=group><h3>Manuals & Help</h3><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/docs/CCMSUserManua-CW.pdf">Caseworker Manual</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/docs/RCCMS_User_Manual_kannada.pdf">ಕನ್ನಡ ಕೈಪಿಡಿ</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/docs/RCCMS_User_Manual_English.pdf">English Manual</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/docs/faqs.pdf">FAQs</a><a target="_blank" rel="noopener noreferrer" href="https://rccms.karnataka.gov.in/RCCMS/docs/rccmsbio-flowchart_new.pptx">Presentation · PPTX</a></div></div></dialog><dialog id=directory><div class=row><h2>Bidar Court Login Directory</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><input type=search id=lookup aria-label="Search court directory" placeholder="Search by taluk, court, role or login ID"><p id=total></p><table><thead><tr><th>Location</th><th>Court</th><th>Manager</th><th>Caseworker</th><th>RCCMS Officer</th><th>Bhoomi SSO</th><th>Admin</th></tr></thead><tbody id=list></tbody></table></dialog><dialog id=review><div class=row><h2>Request Preview</h2><select aria-label="Copy layout" id=layout><option value="form">BMC Form</option><option value="email">Gmail Message</option></select><select id=font aria-label="Typeface"><option>Arial</option><option>Calibri</option><option>Georgia</option><option>Verdana</option></select><select id=size aria-label="Text size"><option>14</option><option>13</option><option>15</option><option>16</option></select><button id=fit aria-pressed=true>✓ Auto Fit</button><button id=copyView>Copy Form</button><button id=previewPrint>Print BMC / PDF</button><button onclick="this.closest('dialog').close()">Close ×</button></div><div id=status11 role=status></div><div id=preview></div></dialog><div id=sheet></div>
+<script>
+const $=id=>document.getElementById(id), f=document.querySelector('form'),v=id=>$(id).value.trim(), names='Basavakalyan Bhalki Aurad Bidar Humnabad Chitaguppa Kamalanagar Hulasuru'.split(' '),
+posts=['Tahsildar Grade I','Tahsildar Grade II','ADLR','Assistant Commissioner','Deputy Commissioner','DDLR','District Registrar','ADC – Land Tribunal','AC – Land Tribunal'],types=['Password Reset','DSC Revocation','Login Update','DSC Revocation & Login Update'],buttons=[...document.querySelectorAll('nav button')];
+let mode=0;
+const cards=[...document.querySelectorAll('#choices button')];
+const roles=['Manager','Caseworker','Officer (RCCMS)','Officer (SSO)','Admin'];
+const data=[];
+function addCourt(i,j,base,sso='',officer=false,admin=false){
+ data.push({i,j,base,ids:[base+'_mgr',base+'_cw',officer?base+'_Officer':'',sso,admin?base+'_admin':'']})
+}
+const roots=['150602002','150602003','150601001','150601004','150602005','150602008','150601006','150602007'];
+names.forEach((name,i)=>{
+ let n=name.toLowerCase();
+ addCourt(i,0,roots[i]+'01','tah-'+(i===7?'Hulsur':n),i===2);
+ addCourt(i,1,roots[i]+(i===5||i===7?'04':'03'),'tahgr2-'+n,i===3);
+ addCourt(i,2,roots[i]+'02',({2:'adlr-aurad',3:'adlr-bidar',4:'adlr-humnabad',5:'adlr-chitaguppa',6:'adlr-knagar'})[i]||'')
+});
+addCourt(3,4,'150601','DC_Bidar',true,true);
+addCourt(3,5,'150602','DDLR_Bidar');
+addCourt(3,6,'150603','',true);
+addCourt(3,7,'150604','',true);
+addCourt(3,3,'15060101','AC_Bidar',true);
+addCourt(3,8,'15060102','',true);
+addCourt(0,3,'15060201','AC_Basavakalyan',true);
+function directory(){
+ let q=v('lookup').toLowerCase(),count=0;$('list').replaceChildren();
+ for(let c of data){
+ let values=[names[c.i],posts[c.j],...c.ids];
+ let words=values.concat(roles.filter((_,r)=>c.ids[r]),c.i===7?'Hulsur Hulasura Hulsoor':'').join(' ').toLowerCase();
+ if(!q.split(/\s+/).every(t=>words.includes(t)))continue;
+ count++;let row=$('list').insertRow();
+ values.forEach((value,k)=>{let cell=row.insertCell();if(k<2||!value){cell.textContent=value||'—';return}
+ let btn=document.createElement('button');btn.type='button';btn.textContent=value;btn.title='Use this login';btn.onclick=()=>{$('tal').selectedIndex=c.i;courts(c.j);$('role').selectedIndex=k-2;fill();$('directory').close()};cell.append(btn)})
+ }
+ $('total').textContent=count+' of '+data.length+' courts · Select a login ID to use it in the request. A dash means no ID was supplied.'
+}
+$('lookup').oninput=directory;directory();
+function key(r){return 'bidar.rccms.v7.'+v('tal')+'.'+v('court')+'.'+r}
+function stored(r){try{return localStorage.getItem(key(r))||''}catch{return ''}}
+cards.forEach((b,r)=>b.onclick=()=>{$('role').selectedIndex=r;fill()});
+function remember(remove){
+let r=$('role').selectedIndex,id=v('login');
+if(!remove&&!/^[A-Za-z0-9_.-]{2,80}$/.test(id)){$('saved').textContent='Enter a valid login ID first.';return}
+try{if(remove)localStorage.removeItem(key(r));else localStorage.setItem(key(r),id);fill();$('saved').textContent=remove?'Saved ID removed.':'Saved for this court and role in this browser.'}
+catch{$('saved').textContent='Local storage unavailable. You can still use this ID for the current request.'}}
+$('saveid').onclick=()=>remember(false);$('forget').onclick=()=>remember(true);
+names.forEach(n=>$('tal').add(new Option(n)));$('tal').selectedIndex=3;
+[...posts,'Manager','Caseworker','Admin'].forEach(n=>$('posts').append(new Option(n,n)));
+function current(){return data.find(c=>c.i===$('tal').selectedIndex&&c.j===+v('court'))}
+function courts(preferred=+v('court')){
+ let list=data.filter(c=>c.i===$('tal').selectedIndex);
+ $('court').replaceChildren(...list.map(c=>new Option(posts[c.j],c.j)));
+ $('court').value=String(list.some(c=>c.j===preferred)?preferred:0);pick()
+}
+function pick(){
+ let c=current(),r=$('role').selectedIndex;
+ if(mode===1||mode===3)r=c.ids[2]?2:c.ids[3]?3:2;
+ else if(!c.ids[r])r=0;
+ $('role').selectedIndex=r;fill()
+}
+function fill(){
+ let c=current(),j=c.j,r=$('role').selectedIndex,mapped=k=>c.ids[k];
+ $('courtcode').textContent='Court Code '+c.base+' · Select a login';
+ cards.forEach((card,k)=>{card.hidden=k>=3&&!mapped(k);card.setAttribute('aria-pressed',k===r);card.querySelector('code').textContent=mapped(k)||stored(k)||'Enter Manually'});
+$('login').value=mapped(r)||stored(r);$('login').readOnly=!!mapped(r);
+$('manage').hidden=!!mapped(r);$('forget').hidden=!stored(r);$('saved').textContent='';
+$('hint').textContent=mapped(r)?'Bidar Court Directory · '+v('role'):stored(r)?'Locally saved ID. Verify before use.':'ID pending. Enter a verified login when available.';
+$('des').value=r===2||r===3?posts[j]:v('role');render()}
+const suggestions=[
+[['Forgotten Password','The user has forgotten the password and requires a reset to access RCCMS.'],['Password Expired','The login password has expired. Please reset it to restore access.'],['Login Issue','The user is unable to sign in with the existing password. Please verify the login and reset the password.'],['Court Request','The court has requested a password reset for the above login.']],
+[['Officer Transferred','The existing officer has been transferred. Please revoke the previous DSC mapping to enable enrolment of the officer taking charge.'],['Officer Relieved','The previous officer has been relieved of charge. Please remove the existing DSC mapping.'],['Retirement','The previous officer has retired. Please revoke the DSC mapping for this court.'],['Change of Charge','There has been a change of charge. Please revoke the transferred officer’s DSC mapping.'],['DSC Renewal','The officer’s DSC has been renewed. Please remove the old mapping to allow registration of the new certificate.']],
+[['New Posting','The newly posted employee has assumed charge. Please update the RCCMS user details.'],['Transfer of Charge','Charge has been handed over to the employee taking charge. Please update the login mapping accordingly.'],['Additional Charge','The employee has been assigned additional charge of this court. Please update the login details accordingly.'],['Correction of Name','Please correct the employee’s name in RCCMS as shown above.'],['Contact Details','Please update the registered mobile number and email address as provided above.'],['Designation Change','The employee’s designation has changed. Please update the RCCMS login details.']]];
+const transferReason='The officer has been transferred. Please revoke the existing DSC mapping and update the RCCMS login for the officer taking charge.';
+suggestions[3]=[['Officer Transferred',transferReason],['Transfer of Charge','The transferred officer has handed over charge. Please revoke the previous DSC mapping and update the RCCMS login for the officer taking charge.']];
+for(const m of [1,2]){
+ suggestions[m]=suggestions[m].filter(([l])=>l!=='Officer Transferred');
+ suggestions[m].unshift(['Officer Transferred — Both Requests',transferReason]);
+}
+$('common').onchange=()=>{let reason=v('common');if(!reason)return;
+ if(reason===transferReason&&mode!==3)change(3);
+ $('reason').value=reason;$('common').selectedIndex=0;render()};
+function change(k){
+let switching=k!==mode,prior=mode;
+$('take').hidden=k!==3;$('person').dataset.transfer=k===3?'yes':'no';$('title6').textContent=types[k]+' Request';
+if(switching&&(prior===3||suggestions[prior].some(a=>a[1]===v('reason'))))$('reason').value='';
+if(switching&&k===3)$('reason').value=transferReason;
+$('common').replaceChildren(new Option('Common Reasons',''),...suggestions[k].map(([label,text])=>new Option(label,text)));
+mode=k;
+if(switching&&(k===1||k===3)&&![2,3].includes($('role').selectedIndex))pick();
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
+for(let id of ['old','fresh','mail']){$(id).disabled=({old:k===2,fresh:k===0,mail:k<2})[id];$(id).parentElement.hidden=$(id).disabled}
+$('phone').required=k>=2;
+for(let [field,label] of Object.entries({old:k===3?'Name of the Transferred Officer':'Existing Officer Name',fresh:k===3?'Name of the Officer Taking Charge':'New Officer / Employee Name',phone:k===3?'Mobile Number':k===2?'Mobile Number':'Mobile Number (Optional)',mail:k===3?'Official Email ID':'Email ID',kg:k===3?'KGID Number (Optional)':'KGID Number (Optional)'}))$(field).parentElement.firstChild.textContent=label;
+render()}
+const colors=[['#4338ca','#eeefff','#171b42','#f3f4fb'],['#006954','#e3f6ef','#10352f','#eff6f3'],['#8a3152','#fbeaf1','#3c1b2b','#faf4f6']];
+let autoFit=true,formHTML='',plainForm='';
+function scheme(){return colors[v('palette')]||colors[0]}
+function applyTheme(){
+ let c=scheme();['--ink','--wash','--deep','--canvas'].forEach((key,i)=>document.documentElement.style.setProperty(key,c[i]));
+ try{localStorage.setItem('rccmsStyle11',JSON.stringify([v('palette'),v('font'),v('size')]))}catch{}
+}
+try{let saved=JSON.parse(localStorage.getItem('rccmsStyle11'));if(saved)['palette','font','size'].forEach((k,i)=>{if([...$(k).options].some(o=>o.value===saved[i]))$(k).value=saved[i]})}catch{}
+applyTheme();
+function face(){return ['Arial','Calibri','Georgia','Verdana'].includes(v('font'))?v('font'):'Arial'}
+function pts(){return [13,14,15,16].includes(+v('size'))?+v('size'):14}
+function tabulate(items,widths){
+ let c=scheme(),font=face(),px=pts();
+ return '<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:'+(autoFit?'fixed':'auto')+'">'+[0,1].map(k=>'<tr>'+items.map(([label,value],i)=>{
+ let tag=k?'td':'th',w=autoFit?'width:'+widths[i]+'%;':'';
+ return '<'+tag+' style="'+w+'box-sizing:border-box;vertical-align:middle;padding:8px 6px;border:1px solid #bac4d5;line-height:1.4;font-family:'+font+',Arial,sans-serif;font-size:'+px+'px;overflow-wrap:anywhere;word-break:break-word;text-align:'+(k&&i?'left':'center')+';background:'+(k?'#ffffff':c[1])+';color:'+(k?'#202b41':c[2])+';font-weight:'+(k?'400':'700')+'">'+escapeMail(k?value:label)+'</'+tag+'>'}).join('')+'</tr>').join('')+'</table>'
+}
+function drawPreview(){
+ let mail=v('layout')==='email';
+ $('preview').innerHTML=mail?richHTML:formHTML;
+ $('copyView').textContent=mail?'Copy Message':'Copy Form';
+ $('status11').textContent=mail?'Paste in Gmail using Ctrl+V. The subject is copied separately.':'For Word or Gmail. Print always uses the BMC form.';
+}
+let richHTML='';
+function escapeMail(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/\r?\n/g,'<br>')}
+function emailTable(title,items){
+ let c=scheme(),style='font-family:'+face()+',Arial,sans-serif;font-size:'+pts()+'px;line-height:1.45;padding:8px 10px;border:1px solid #c4d2df;vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:break-word;';
+ return '<p style="color:'+c[0]+';font-weight:bold;margin:16px 0 6px">'+escapeMail(title)+'</p><table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;'+(autoFit?'max-width:760px;table-layout:fixed;':'table-layout:auto;')+'">'+items.map(([a,b])=>'<tr><th width="34%" style="'+style+'background:'+c[1]+';color:'+c[2]+'">'+escapeMail(a)+'</th><td style="'+style+'background:white;color:#202b41">'+escapeMail(b)+'</td></tr>').join('')+'</table>'
+}
+function render(){
+$('note').textContent='';
+let office=posts[+v('court')]+' Court, '+v('tal')+(+v('court')<2?' Taluk':''),id=v('login')||'[User ID]',old=v('old')||'[Existing name]',fresh=v('fresh')||'[New name]',why=v('reason')||'[Reason]',role=v('role'),des=v('des')||'[Designation]',mobile=v('phone')||'[Mobile]',email=v('mail')||'Email required';
+function fields(m){
+let rows=[['Sl. No.','1'],['Office / Court',office]];
+if(m===2)rows.push(['RCCMS Role',role]);rows.push(['RCCMS User ID',id]);
+if(m!==2)rows.push([mode===3?'Name of the Transferred Officer':'Name of the Officer (Existing)',old]);
+if(m===1)rows.push([mode===3?'Name of the Officer Taking Charge':'Name of the Officer (to Be Updated)',fresh]);
+if(m===2)rows.push([mode===3?'Name of the Officer Taking Charge':'Name of Employee (to Be Updated)',fresh],['Designation',des],['Mobile Number',mobile],['Email ID',email]);
+let reason=why;
+if(mode===3&&suggestions[3].some(a=>a[1]===why)){
+ let cause=why===transferReason?'Transfer of officer. ':'Charge handed over. ';
+ reason=cause+(m===1?'Revoke the transferred officer’s DSC mapping.':'Update the login for the officer taking charge.');
+}
+rows.push(['Reasons',reason]);
+return rows}
+let rows=mode===3?[['Sl. No.','1'],['Office / Court',office],['RCCMS Role',role],['RCCMS User ID',id],['Transferred Officer',old],['Officer Taking Charge',fresh],['Designation',des],['Mobile Number',mobile],['Email ID',email],['Reason',why]]:fields(mode);
+let extra=[mode<2?'RCCMS Role: '+role:'',mode<2?'Designation: '+des:'',v('kg')?(mode===3?'KGID of the Officer Taking Charge: ':'KGID: ')+v('kg'):'',mode<2&&v('phone')?'Mobile: '+mobile:''].filter(Boolean);
+$('subj').textContent='RCCMS | '+types[mode]+' | '+role+' | '+office+' | Bidar District';
+$('bodytext').textContent='Respected Sir/Madam,\n\nKindly '+['reset the RCCMS password','revoke the existing officer’s DSC mapping in RCCMS','update the RCCMS login details','revoke the transferred officer’s DSC mapping and update the login for the officer taking charge'][mode]+' for '+office+'.\n\n'+[...rows.slice(2).map(([a,b])=>a+': '+b),...extra].join('\n')+'\n\nRegards,\nDistrict Bhoomi Consultant\nDC Office, Bidar';
+let intro=$('bodytext').textContent.split('\n\n').slice(0,2).join('\n\n');
+let contact=[['Office / Court',office],['RCCMS Role',role],['RCCMS User ID',id]];
+if(mode!==2)contact.push([mode===3?'Transferred Officer':'Existing Officer',old]);
+if(mode!==0)contact.push([mode===3?'Officer Taking Charge':'New Officer / Employee',fresh]);
+contact.push(['Designation',des]);
+if(v('kg'))contact.push([mode===3?'KGID of the Officer Taking Charge':'KGID',v('kg')]);
+if(v('phone'))contact.push(['Mobile Number',mobile]);
+if(mode>=2)contact.push(['Email ID',email]);
+if(mode!==3)contact.push(['Reason',why]);
+let c=scheme(),base='font-family:'+face()+',Arial,sans-serif;font-size:'+pts()+'px;line-height:1.5;color:#202b41;';
+let actions='';
+if(mode===3){
+ let first=fields(1).at(-1)[1],second=fields(2).at(-1)[1];
+ actions=emailTable('Requested Actions',first===second?[['Reason',why]]:[[types[1],first],[types[2],second]]);
+}
+richHTML='<div style="'+base+'">'+escapeMail(intro)+emailTable('Court and Officer Details',contact)+actions+'<p>With regards,<br>District Bhoomi Consultant<br>DC Office, Bidar</p></div>';
+let heading='RCCMS · '+types[mode]+' Request',stamp='Bidar District  |  '+new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
+formHTML='<div style="'+base+'"><div style="border-top:4px solid '+c[0]+';padding:14px 0 4px;font-size:19px;font-weight:700;color:'+c[2]+'">'+escapeMail(heading)+'</div><div style="color:#55637a;margin-bottom:16px">'+stamp+'</div>';
+plainForm=heading+'\n'+stamp;
+let box=$('sheet');box.replaceChildren();
+function add(tag,t){let el=document.createElement(tag);el.textContent=t;box.append(el);return el}
+add('h2','RCCMS – '+types[mode]+' Requests');add('p','Bidar District   |   '+new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}));
+for(let m of (mode===3?[1,2]:[mode])){if(mode===3)add('h3',m===1?'1. DSC Revocation':'2. Login Update');let table=add('table','');
+table.className='bmc layout'+m;
+let widths=[[5,22,20,23,30],[4,17,16,17,17,29],[4,12,9,13,13,10,9,16,14]][m];
+let title=mode===3?(m===1?'1. DSC Revocation':'2. Login Update'):'';
+formHTML+=(title?'<div style="font-weight:700;color:'+c[0]+';margin:16px 0 7px">'+title+'</div>':'')+tabulate(fields(m),widths);
+plainForm+='\n'+title+'\n'+fields(m).map(a=>a.join(': ')).join('\n');
+let group=document.createElement('colgroup');
+for(let w of widths){let col=document.createElement('col');col.style.width=w+'%';group.append(col)}
+table.append(group);
+for(let k of [0,1]){let tr=table.insertRow();for(let a of fields(m)){let cell=document.createElement(k?'td':'th');cell.textContent=a[k];if(!k)cell.scope='col';cell.style.fontFamily=face()+',Arial,sans-serif';
+if(a[0]==='Mobile Number'||a[0]==='Designation'&&!k||a[0]==='RCCMS User ID'&&k&&a[k].length<=19)cell.className='unbroken';
+if(a[0]==='Mobile Number'&&!k)cell.textContent='Mobile Number'.replace(' ','\n');
+tr.append(cell)}}
+}if(extra.length)add('h4',extra.join('   •   '));formHTML+=(extra.length?'<p style="color:#44546b">'+escapeMail(extra.join('   •   '))+'</p>':'')+'</div>';
+plainForm+='\n'+extra.join(' | ');drawPreview();
+let pending=[...f.elements].filter(e=>e.required&&!e.disabled&&!e.validity.valid).length;
+document.querySelector('.badge').textContent=pending?pending+(pending===1?' Field Pending':' Fields Pending'):'Ready for Review'}
+buttons.forEach((b,i)=>b.onclick=()=>change(i));$('tal').onchange=()=>courts();$('court').onchange=pick;$('role').onchange=fill;$('login').oninput=()=>{$('saved').textContent='';cards[$('role').selectedIndex].querySelector('code').textContent=v('login')||'Enter Manually'};f.oninput=render;f.onsubmit=e=>e.preventDefault();
+$('showForm').onclick=()=>{if(valid())$('review').showModal()};
+$('copyTo').onclick=async()=>{try{await navigator.clipboard.writeText($('recipient').textContent);$('note').textContent='Recipient copied.'}catch{$('note').textContent='Select the recipient above and press Ctrl+C.'}};
+$('gmail').onclick=()=>{
+ if(!valid())return;
+ let url=new URL('https://mail.google.com/mail/');
+ url.search=new URLSearchParams({view:'cm',fs:'1',to:$('recipient').textContent,su:$('subj').textContent});
+ window.open(url.href,'_blank','noopener,noreferrer');
+ $('note').textContent='Paste the copied message into the Gmail body and verify the To field.'};
+$('layout').onchange=drawPreview;
+for(let key of ['font','size','palette'])$(key).onchange=()=>{applyTheme();render()};
+$('fit').onclick=()=>{autoFit=!autoFit;$('fit').setAttribute('aria-pressed',autoFit);$('fit').textContent=autoFit?'✓ Auto Fit':'Auto Fit Off';render()};
+$('suggest').onclick=()=>{
+ let reason=[ 'The '+v('role')+' login for '+posts[+v('court')]+' Court, '+v('tal')+', requires a password reset to restore access.',
+ 'Please revoke the existing DSC mapping for '+posts[+v('court')]+' Court, '+v('tal')+'.',
+ 'Please update the '+v('role')+' login for '+posts[+v('court')]+' Court, '+v('tal')+', with the employee details provided.',
+ transferReason][mode];
+ if(!v('reason')||v('reason')===reason||confirm('Replace the current reason with the suggested wording?')){$('reason').value=reason;render();$('reason').focus()}
+};
+$('rich').onclick=()=>copyStyled(false);
+$('copyView').onclick=()=>copyStyled(v('layout')==='form');
+async function copyStyled(form){
+
+ if(!valid())return;
+ let html=form?formHTML:richHTML,plain=form?plainForm:$('bodytext').textContent,notice=$('review').open?$('status11'):$('note');
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})])}
+ catch{
+ let ok=false;
+ function fallback(e){e.preventDefault();e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',plain);ok=true}
+ document.addEventListener('copy',fallback);try{document.execCommand('copy')}catch{}finally{document.removeEventListener('copy',fallback)}
+ if(!ok){notice.textContent='Clipboard unavailable. Select the email preview and copy it manually.';return}
+ }
+ notice.textContent=form?'Formatted form copied. Paste with Ctrl+V.':'Message copied. Open Gmail and paste with Ctrl+V.'};
+function valid(){render();for(let el of f.elements)el.setCustomValidity(el.required&&!el.value.trim()?'Please fill in this field.':'');return f.reportValidity()}
+$('previewPrint').onclick=()=>{$('review').close();$('pdf').click()};
+$('pdf').onclick=()=>{if(valid())window.print()};
+async function copyPart(part){
+if(part!=='Subject'&&!valid())return;
+const subject=$('subj').textContent,body=$('bodytext').textContent;
+let text=part==='Subject'?subject:part==='Message'?body:subject+'\n\n'+body;
+try{await navigator.clipboard.writeText(text)}catch{
+let temp=document.createElement('textarea');temp.value=text;temp.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(temp);temp.select();
+let ok=false;try{ok=document.execCommand('copy')}catch{}temp.remove();
+if(!ok){$('note').textContent='Select the text and press Ctrl+C to copy.';return}}
+$('note').textContent=part+' copied.'}
+$('copy').onclick=()=>copyPart('Subject and message');
+$('cs').onclick=()=>copyPart('Subject');
+$('cm').onclick=()=>copyPart('Message');
+$('compose').onclick=e=>{e.preventDefault();if(valid())location.href='mailto:Bhoomi.bmc.01@gmail.com?subject='+encodeURIComponent($('subj').textContent)+'&body='+encodeURIComponent($('bodytext').textContent)};
+$('reset').onclick=()=>{f.reset();$('tal').selectedIndex=3;$('role').selectedIndex=0;mode=0;courts(0);change(0)};courts(0);change(0)
+</script></html>
